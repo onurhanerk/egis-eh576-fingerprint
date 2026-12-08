@@ -36,9 +36,12 @@ install -m755 app/parmakizi.py "$SHARE/parmakizi.py"
 install -m755 driver/install-driver.sh "$SHARE/driver/install-driver.sh"
 install -m644 driver/src/* "$SHARE/driver/src/"
 ln -sf "$SHARE/parmakizi.py" "$PREFIX/bin/parmakizi"
-install -m644 data/parmakizi.desktop "$PREFIX/share/applications/parmakizi.desktop"
+# ~/.local/bin masaüstü oturumunun PATH'inde olmayabilir: tam yol yaz
+sed "s|^Exec=parmakizi|Exec=$PREFIX/bin/parmakizi|" data/parmakizi.desktop > "$PREFIX/share/applications/parmakizi.desktop"
+chmod 644 "$PREFIX/share/applications/parmakizi.desktop"
 install -m644 data/parmakizi.svg "$PREFIX/share/icons/hicolor/scalable/apps/parmakizi.svg"
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$PREFIX/share/applications" 2>/dev/null || true
+command -v kbuildsycoca5 >/dev/null && kbuildsycoca5 >/dev/null 2>&1 || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" 2>/dev/null || true
 
 echo "Kuruldu: $PREFIX/bin/parmakizi  (uygulama menüsünde: Parmak İzi)"
