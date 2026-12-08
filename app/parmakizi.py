@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
 
 APP_NAME = "Parmak İzi"
 APP_ID = "parmakizi"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 FPRINT = "net.reactivated.Fprint"
 MANAGER_PATH = "/net/reactivated/Fprint/Manager"
@@ -325,7 +325,9 @@ class EnrollDialog(QDialog):
         title, hint = POSITIONS[n % len(POSITIONS)]
         if n == self.stages - 1:
             title, hint = POSITIONS[-1]
-        self.step_lbl.setText(f"Basış {n + 1} / {self.stages}")
+        rounds = -(-self.stages // len(POSITIONS))
+        tur = f"   ({n // len(POSITIONS) + 1}. tur / {rounds})" if rounds > 1 else ""
+        self.step_lbl.setText(f"Basış {n + 1} / {self.stages}{tur}")
         self.pos_lbl.setText(title)
         self.hint_lbl.setText(hint)
         self.bar.setValue(self.stage)

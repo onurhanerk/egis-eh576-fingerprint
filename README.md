@@ -16,7 +16,7 @@ da kullanılabilir. Sürücü kurulumu yalnızca EH576 içindir.
 - **Sürücüyü kur:** EH576 bulunup sürücüsü kurulu değilse tek tuşla libfprint'i
   sürücüyle birlikte derler ve `/usr/local`'a kurar. Hiçbir paket dosyasının
   üzerine yazmaz, istenirse tamamen geri alınabilir.
-- **Parmak kaydı, konum rehberiyle:** sensör yaklaşık 5×4 mm ve parmağın
+- **Parmak kaydı, konum rehberiyle (20 basış):** sensör yaklaşık 5×4 mm ve parmağın
   sadece küçük bir bölümünü görür. Kayıt penceresi her basışta parmağın nereye
   konacağını söyler (orta, uç, boğum, sol, sağ…). Aynı yere basılarak yapılan
   kayıtlar çok daha sık reddedilir.
@@ -53,6 +53,7 @@ Sadece sürücü (arayüzsüz):
 ```sh
 ./driver/install-driver.sh              # kur
 ./driver/install-driver.sh --uninstall  # kaldır
+EGIS0576_STAGES=12 ./driver/install-driver.sh   # kayıt basış sayısını değiştir (varsayılan 20)
 ```
 
 Sürücü betiği derleme bağımlılıklarını `apt` ile kurar. `apt` bazı depolara

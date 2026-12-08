@@ -10,6 +10,9 @@
 # böylece hiçbir paket dosyasının üzerine yazmadan dağıtımın libfprint'inin
 # önüne geçer. Ortam değişkenleri:
 #   EGIS0576_FRONTEND=gabor   alternatif (Gabor) eşleştiriciyi kullan
+#   EGIS0576_STAGES=<n>       kayıtta alınacak basış sayısı (varsayılan 20;
+#                             asıl projede 8. Fazlası daha geniş parmak alanı
+#                             kaplar ve reddedilmeyi azaltır)
 #   LIBFPRINT_REF=<commit>    farklı bir libfprint sürümü kullan
 set -euo pipefail
 
@@ -19,6 +22,8 @@ SRC="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)/src"
 WORK="${XDG_CACHE_HOME:-$HOME/.cache}/egis-eh576-build"
 # Bu sürücüyle test edilmiş libfprint commit'i (2026-12-08 master)
 LIBFPRINT_REF="${LIBFPRINT_REF:-e7d5dff00aec813df43ed8d13dcd5b5e6ee1ca9b}"
+STAGES="${EGIS0576_STAGES:-20}"
+[[ "$STAGES" =~ ^[0-9]+$ ]] && [ "$STAGES" -ge 4 ] && [ "$STAGES" -le 40 ] || { echo "EGIS0576_STAGES 4-40 arası olmalı"; exit 1; }
 LIBFPRINT_URL="https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/$LIBFPRINT_REF/libfprint-$LIBFPRINT_REF.tar.gz"
 DEPS=(meson ninja-build gcc pkg-config libglib2.0-dev libgusb-dev
       libnss3-dev libgudev-1.0-dev curl fprintd libpam-fprintd)
@@ -83,6 +88,9 @@ fi
 
 bold "Sürücü ekleniyor"
 cp "$SRC"/egis0576.c "$SRC"/egis0576.h "$SRC"/egis_match.h "$LF/libfprint/drivers/"
+sed -i "s/^#define EGIS0576_ENROLL_STAGES [0-9]*/#define EGIS0576_ENROLL_STAGES $STAGES/" "$LF/libfprint/drivers/egis0576.c"
+grep -q "^#define EGIS0576_ENROLL_STAGES $STAGES" "$LF/libfprint/drivers/egis0576.c" || die "basış sayısı ayarlanamadı"
+green "kayıt basış sayısı: $STAGES"
 case "${EGIS0576_FRONTEND:-default}" in
   default) cp "$SRC/egis_match.c" "$LF/libfprint/drivers/egis_match.c" ;;
   gabor)   cp "$SRC/egis_match_gabor.c" "$LF/libfprint/drivers/egis_match.c"; green "eşleştirici: gabor" ;;
