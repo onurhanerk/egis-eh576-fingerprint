@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Parmak İzi
+Name[en]=Fingerprint
+GenericName=Parmak izi yönetimi
+GenericName[en]=Fingerprint manager
+Comment=Parmak izi kaydet, sil, test et ve parmak iziyle girişi aç
+Comment[en]=Enrol, delete and test fingerprints; enable fingerprint login
+Exec=parmakizi
+Icon=parmakizi
+Terminal=false
+Categories=Settings;Security;Qt;
+Keywords=fingerprint;parmak;izi;fprintd;login;giriş;
+StartupWMClass=parmakizi
