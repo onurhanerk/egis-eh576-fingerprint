@@ -67,16 +67,18 @@ bir commit'e sabitlenmiş olarak indirilir.
 
 1. Bir parmağı kaydederken her basışta pencerenin söylediği konumu uygula.
 2. **Tanıma testi** ile 10 deneme yap. 8 ve üstü iyidir.
-3. Oran düşükse sürücüyü **Gabor** eşleştiricisiyle kur:
-   `EGIS0576_FRONTEND=gabor ./driver/install-driver.sh`. Sürücü yazarlarının
-   ölçümlerinde varsayılan eşleştirici doğru parmağın %38–52'sini reddederken
-   Gabor %0–17 reddetmiş. Gabor yazarlarınca hâlâ deneysel sayılıyor.
-   Kayıtlar ham görüntü olarak saklandığı için yeniden kayıt gerekmez.
-   (Aynı parmağı ikinci bir yuvaya kaydetmek işe yaramaz: fprintd kayıtlı
-   olduğunu fark edip `enroll-duplicate` ile reddeder.)
-4. Ancak bundan sonra **Giriş** bölümünden parmak iziyle girişi aç.
+3. Oran düşükse parmağı daha çeşitli basışlarla yeniden kaydet. Aynı
+   parmağı ikinci bir yuvaya kaydetmek işe yaramaz: fprintd kayıtlı olduğunu
+   fark edip `enroll-duplicate` ile reddeder.
+4. **Tanıma testini kayıtlı olmayan parmaklarınla da yap.** Bunlardan biri
+   bile tanınıyorsa parmak iziyle girişi açma.
+5. Ancak bundan sonra **Giriş** bölümünden parmak iziyle girişi aç.
 
 ## Uyarılar
+
+- **Gabor eşleştiricisini (`EGIS0576_FRONTEND=gabor`) kullanma.** Bir Yoga 6
+  13ALC7'de kayıtlı olmayan parmakları da tanıdı (yanlış kabul). Eşiği sürücü
+  yazarının cihazına göre ayarlanmış; başka cihazlarda güvenli değil.
 
 - Sürücü resmi değil, bir topluluk tersine mühendislik projesidir. Kolaylık
   için kullan; asıl güvenlik sınırı şifrendir.

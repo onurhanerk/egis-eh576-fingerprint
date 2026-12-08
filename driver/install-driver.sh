@@ -9,7 +9,8 @@
 # /usr/local/lib/x86_64-linux-gnu, linker aramasında /usr/lib'den önce gelir;
 # böylece hiçbir paket dosyasının üzerine yazmadan dağıtımın libfprint'inin
 # önüne geçer. Ortam değişkenleri:
-#   EGIS0576_FRONTEND=gabor   alternatif (Gabor) eşleştiriciyi kullan
+#   EGIS0576_FRONTEND=gabor   alternatif (Gabor) eşleştirici. UYARI: Yoga 6
+#                             13ALC7de kayıtsız parmakları kabul etti; önerilmez
 #   EGIS0576_STAGES=<n>       kayıtta alınacak basış sayısı (varsayılan 20;
 #                             asıl projede 8. Fazlası daha geniş parmak alanı
 #                             kaplar ve reddedilmeyi azaltır)
@@ -93,7 +94,8 @@ grep -q "^#define EGIS0576_ENROLL_STAGES $STAGES" "$LF/libfprint/drivers/egis057
 green "kayıt basış sayısı: $STAGES"
 case "${EGIS0576_FRONTEND:-default}" in
   default) cp "$SRC/egis_match.c" "$LF/libfprint/drivers/egis_match.c" ;;
-  gabor)   cp "$SRC/egis_match_gabor.c" "$LF/libfprint/drivers/egis_match.c"; green "eşleştirici: gabor" ;;
+  gabor)   cp "$SRC/egis_match_gabor.c" "$LF/libfprint/drivers/egis_match.c"
+           red "UYARI: gabor bazı cihazlarda kayıtsız parmakları kabul ediyor (yanlış kabul)." ;;
   *)       die "EGIS0576_FRONTEND 'default' ya da 'gabor' olmalı" ;;
 esac
 grep -q "'egis0576'" "$LF/meson.build" ||

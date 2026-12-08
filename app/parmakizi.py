@@ -513,8 +513,7 @@ class VerifyDialog(QDialog):
             set_status(self.summary, "Orta. Parmağı “Tekrar” ile yeniden "
                        "kaydet; basışlarda parmağın uç, orta, kenar ve yatık "
                        "hallerini, cihazı gerçekte nasıl tuttuğunu da katarak "
-                       "çeşitlendir. EH576 kullanıyorsan Gabor eşleştiricisi "
-                       "(README) belirgin fark yaratır.", "warn")
+                       "çeşitlendir.", "warn")
         else:
             set_status(self.summary, "Düşük. Parmağı silip konumları daha "
                        "belirgin değiştirerek yeniden kaydet.", "err")
