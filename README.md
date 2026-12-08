@@ -86,8 +86,11 @@ Bu yüzden:
   kapatıp açmak yetmeyebilir: şarj aletini çıkar, kapat, güç düğmesini 20 sn
   basılı tut, sonra aç.
 - Bu sensöre **asla** `usbreset` gibi USB sıfırlama uygulama.
+- Ubuntu varsayılanı parmak izine tek deneme hakkı verir (`max-tries=1`).
+  Uygulamadaki **Giriş** kutusu bunun yerine 3 deneme / 20 sn veren kendi
+  profilini (`fprintd-parmakizi`) kurar.
 - KDE Plasma 5.27 kilit ekranında parmak izi ile şifre sırayla sorulur: önce
-  parmağını okut ya da 10 sn bekle / boş Enter'a bas, sonra şifre çalışır.
+  parmağını okut ya da 20 sn bekle / boş Enter'a bas, sonra şifre çalışır.
 
 ## Teşekkürler ve lisans
 

@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
 
 APP_NAME = "Parmak İzi"
 APP_ID = "parmakizi"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 FPRINT = "net.reactivated.Fprint"
 MANAGER_PATH = "/net/reactivated/Fprint/Manager"
@@ -33,6 +33,7 @@ DEVICE_IFACE = "net.reactivated.Fprint.Device"
 PROPS_IFACE = "org.freedesktop.DBus.Properties"
 
 EH576_USB_ID = "1c7a:0576"
+PAM_PROFILE_NAME = "fprintd-parmakizi.pam-config"
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 DRIVER_SCRIPT_CANDIDATES = [
@@ -225,6 +226,12 @@ def eh576_present():
         return out.returncode == 0 and EH576_USB_ID in out.stdout
     except (OSError, subprocess.SubprocessError):
         return False
+
+
+PAM_PROFILE_SRC = next(
+    (os.path.realpath(p) for p in (os.path.join(HERE, PAM_PROFILE_NAME),
+                                   os.path.join(HERE, "..", "data", PAM_PROFILE_NAME))
+     if os.path.isfile(p)), "")
 
 
 def driver_script():
@@ -717,7 +724,6 @@ class MainWindow(QMainWindow):
         VerifyDialog(self.fp, self).exec_()
 
     def toggle_pam(self, checked):
-        action = "--enable" if checked else "--disable"
         if checked and QMessageBox.question(
                 self, APP_NAME,
                 "Oturum açma, kilit ekranı ve sudo'da parmak izi istenecek; "
@@ -728,10 +734,23 @@ class MainWindow(QMainWindow):
         ) != QMessageBox.Yes:
             self.pam_cb.setChecked(False)
             return
+        # Ubuntu'nun varsayılanı tek deneme (max-tries=1): ilk basış tutmazsa
+        # kilit ekranı şifreye geçer. Kendi profilimiz 3 deneme / 20 sn verir.
+        prof = PAM_PROFILE_SRC if os.path.isfile(PAM_PROFILE_SRC) else None
+        if checked and prof:
+            script = ('install -m644 "$1" /usr/share/pam-configs/fprintd-parmakizi && '
+                      'pam-auth-update --disable fprintd && '
+                      'pam-auth-update --enable fprintd-parmakizi')
+        elif checked:
+            script = 'pam-auth-update --enable fprintd'
+        else:
+            script = ('pam-auth-update --disable fprintd; '
+                      '[ ! -e /usr/share/pam-configs/fprintd-parmakizi ] || '
+                      'pam-auth-update --disable fprintd-parmakizi')
         try:
             r = subprocess.run(
                 ["pkexec", "env", "DEBIAN_FRONTEND=noninteractive",
-                 "pam-auth-update", action, "fprintd"],
+                 "sh", "-c", script, "sh", prof or ""],
                 capture_output=True, text=True, timeout=120)
             if r.returncode not in (0,):
                 if r.returncode not in (126, 127):  # 126: iptal edildi

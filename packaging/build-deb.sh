@@ -9,6 +9,7 @@ install -d "$SHARE/driver" "$PKG/usr/bin" "$PKG/usr/share/applications" \
            "$PKG/usr/share/icons/hicolor/scalable/apps" "$PKG/usr/share/doc/parmakizi" "$PKG/DEBIAN"
 install -m755 "$ROOT/app/parmakizi.py" "$SHARE/parmakizi.py"
 install -m644 "$ROOT/data/parmakizi.svg" "$SHARE/parmakizi.svg"
+install -m644 "$ROOT/data/fprintd-parmakizi.pam-config" "$SHARE/fprintd-parmakizi.pam-config"
 install -m755 "$ROOT/driver/install-driver.sh" "$SHARE/driver/install-driver.sh"
 ln -s ../share/parmakizi/parmakizi.py "$PKG/usr/bin/parmakizi"
 install -m644 "$ROOT/data/parmakizi.desktop" "$PKG/usr/share/applications/"

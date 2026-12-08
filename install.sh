@@ -34,6 +34,7 @@ install -d "$SHARE/driver" "$PREFIX/bin" "$PREFIX/share/applications" \
            "$PREFIX/share/icons/hicolor/scalable/apps"
 install -m755 app/parmakizi.py "$SHARE/parmakizi.py"
 install -m644 data/parmakizi.svg "$SHARE/parmakizi.svg"
+install -m644 data/fprintd-parmakizi.pam-config "$SHARE/fprintd-parmakizi.pam-config"
 install -m755 driver/install-driver.sh "$SHARE/driver/install-driver.sh"
 ln -sf "$SHARE/parmakizi.py" "$PREFIX/bin/parmakizi"
 # ~/.local/bin masaüstü oturumunun PATH'inde olmayabilir: tam yol yaz
