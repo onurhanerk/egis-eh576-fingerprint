@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
 
 APP_NAME = "Parmak İzi"
 APP_ID = "parmakizi"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 FPRINT = "net.reactivated.Fprint"
 MANAGER_PATH = "/net/reactivated/Fprint/Manager"
@@ -86,7 +86,9 @@ ENROLL_MSGS = {
     "enroll-completed": ("ok", "Kayıt tamamlandı!"),
     "enroll-failed": ("err", "Kayıt başarısız oldu."),
     "enroll-data-full": ("err", "Cihazda yer kalmadı."),
-    "enroll-duplicate": ("err", "Bu parmak zaten başka bir yuvaya kayıtlı."),
+    "enroll-duplicate": ("err", "Bu parmak zaten başka bir yuvaya kayıtlı. "
+                         "Aynı parmak iki kez kaydedilemez; önce eski "
+                         "kaydını sil ya da başka bir parmak kullan."),
     "enroll-disconnected": ("err", "Cihazla bağlantı koptu."),
     "enroll-unknown-error": ("err", "Bilinmeyen hata."),
 }
@@ -508,10 +510,11 @@ class VerifyDialog(QDialog):
             set_status(self.summary, "İyi. Kayıtlı parmakla yaptıysan parmak "
                        "iziyle girişi açabilirsin.", "ok")
         elif rate >= 0.5:
-            set_status(self.summary, "Orta. Aynı parmağı ikinci bir yuvaya "
-                       "(örneğin kullanmadığın bir parmak adına) farklı "
-                       "konumlarla bir kez daha kaydetmek tanımayı artırır.",
-                       "warn")
+            set_status(self.summary, "Orta. Parmağı “Tekrar” ile yeniden "
+                       "kaydet; basışlarda parmağın uç, orta, kenar ve yatık "
+                       "hallerini, cihazı gerçekte nasıl tuttuğunu da katarak "
+                       "çeşitlendir. EH576 kullanıyorsan Gabor eşleştiricisi "
+                       "(README) belirgin fark yaratır.", "warn")
         else:
             set_status(self.summary, "Düşük. Parmağı silip konumları daha "
                        "belirgin değiştirerek yeniden kaydet.", "err")
@@ -582,9 +585,10 @@ class MainWindow(QMainWindow):
                 grid.addWidget(rm, r, col * 4 + 3)
                 self.rows[key] = (state, add, rm)
         tip = QLabel(
-            "<small>İpucu: küçük sensörlerde aynı parmağı iki ayrı yuvaya "
-            "(örneğin sağ işaret + kullanmadığın sol serçe) kaydetmek, "
-            "tanınma oranını belirgin şekilde artırır.</small>")
+            "<small>İpucu: basış sırasının önemi yok; önemli olan parmağın "
+            "farklı bölgelerini (uç, orta, kenarlar, yatık) kapsamak. Aynı "
+            "parmak ikinci bir yuvaya kaydedilemez: fprintd kayıtlı olduğunu "
+            "fark edip reddeder.</small>")
         tip.setWordWrap(True)
         fb.addWidget(tip)
         lay.addWidget(self.fing_box)

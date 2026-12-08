@@ -67,10 +67,13 @@ bir commit'e sabitlenmiş olarak indirilir.
 
 1. Bir parmağı kaydederken her basışta pencerenin söylediği konumu uygula.
 2. **Tanıma testi** ile 10 deneme yap. 8 ve üstü iyidir.
-3. Oran düşükse aynı parmağı **ikinci bir yuvaya** (örneğin kullanmadığın sol
-   serçe adına) farklı konumlarla bir kez daha kaydet. Sürücü bir basışı
-   kayıtlı bütün parmak kayıtlarıyla karşılaştırdığı için bu, tanınma oranını
-   belirgin şekilde artırır.
+3. Oran düşükse sürücüyü **Gabor** eşleştiricisiyle kur:
+   `EGIS0576_FRONTEND=gabor ./driver/install-driver.sh`. Sürücü yazarlarının
+   ölçümlerinde varsayılan eşleştirici doğru parmağın %38–52'sini reddederken
+   Gabor %0–17 reddetmiş. Gabor yazarlarınca hâlâ deneysel sayılıyor.
+   Kayıtlar ham görüntü olarak saklandığı için yeniden kayıt gerekmez.
+   (Aynı parmağı ikinci bir yuvaya kaydetmek işe yaramaz: fprintd kayıtlı
+   olduğunu fark edip `enroll-duplicate` ile reddeder.)
 4. Ancak bundan sonra **Giriş** bölümünden parmak iziyle girişi aç.
 
 ## Uyarılar
