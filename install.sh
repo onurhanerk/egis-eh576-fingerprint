@@ -33,6 +33,7 @@ command -v fprintd >/dev/null || [ -x /usr/libexec/fprintd ] || {
 install -d "$SHARE/driver/src" "$PREFIX/bin" "$PREFIX/share/applications" \
            "$PREFIX/share/icons/hicolor/scalable/apps"
 install -m755 app/parmakizi.py "$SHARE/parmakizi.py"
+install -m644 data/parmakizi.svg "$SHARE/parmakizi.svg"
 install -m755 driver/install-driver.sh "$SHARE/driver/install-driver.sh"
 install -m644 driver/src/* "$SHARE/driver/src/"
 ln -sf "$SHARE/parmakizi.py" "$PREFIX/bin/parmakizi"

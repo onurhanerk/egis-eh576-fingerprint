@@ -8,6 +8,7 @@ SHARE="$PKG/usr/share/parmakizi"
 install -d "$SHARE/driver/src" "$PKG/usr/bin" "$PKG/usr/share/applications" \
            "$PKG/usr/share/icons/hicolor/scalable/apps" "$PKG/usr/share/doc/parmakizi" "$PKG/DEBIAN"
 install -m755 "$ROOT/app/parmakizi.py" "$SHARE/parmakizi.py"
+install -m644 "$ROOT/data/parmakizi.svg" "$SHARE/parmakizi.svg"
 install -m755 "$ROOT/driver/install-driver.sh" "$SHARE/driver/install-driver.sh"
 install -m644 "$ROOT"/driver/src/* "$SHARE/driver/src/"
 ln -s ../share/parmakizi/parmakizi.py "$PKG/usr/bin/parmakizi"

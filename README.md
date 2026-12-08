@@ -1,3 +1,5 @@
+<p align="center"><img src="data/parmakizi.svg" width="128" alt="Parmak İzi logosu"></p>
+
 # Parmak İzi — EgisTec EH576 sürücüsü + fprintd arayüzü
 
 Linux'ta **EgisTec EH576** (USB `1c7a:0576`) parmak izi okuyucusunu çalıştırmak

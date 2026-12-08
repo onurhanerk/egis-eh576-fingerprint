@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
 
 APP_NAME = "Parmak İzi"
 APP_ID = "parmakizi"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 FPRINT = "net.reactivated.Fprint"
 MANAGER_PATH = "/net/reactivated/Fprint/Manager"
@@ -243,6 +243,17 @@ def run_in_terminal(cmd):
             subprocess.Popen(prefix + shell)
             return True
     return False
+
+
+def app_icon():
+    """Önce temadaki simge, yoksa uygulamanın yanındaki SVG."""
+    icon = QIcon.fromTheme(APP_ID)
+    if icon.isNull():
+        for p in (os.path.join(HERE, "parmakizi.svg"),
+                  os.path.join(HERE, "..", "data", "parmakizi.svg")):
+            if os.path.isfile(p):
+                return QIcon(p)
+    return icon
 
 
 def status_label(text, kind="info"):
@@ -538,8 +549,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.fp = Fprint()
         self.setWindowTitle(APP_NAME)
-        self.setWindowIcon(QIcon.fromTheme(APP_ID, QIcon.fromTheme(
-            "fingerprint-gui", QIcon.fromTheme("preferences-desktop-user-password"))))
+        self.setWindowIcon(app_icon())
         self.setMinimumWidth(560)
 
         central = QWidget()
@@ -744,6 +754,7 @@ def main():
     app.setApplicationName(APP_ID)
     app.setApplicationDisplayName(APP_NAME)
     app.setDesktopFileName(APP_ID)
+    app.setWindowIcon(app_icon())
     if not QDBusConnection.systemBus().isConnected():
         QMessageBox.critical(None, APP_NAME, "Sistem D-Bus'ına bağlanılamadı.")
         return 1
