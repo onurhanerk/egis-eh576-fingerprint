@@ -30,12 +30,11 @@ python3 -c 'import PyQt5.QtWidgets, PyQt5.QtDBus' 2>/dev/null || {
 command -v fprintd >/dev/null || [ -x /usr/libexec/fprintd ] || {
   echo "Uyarı: fprintd kurulu değil:  sudo apt install fprintd libpam-fprintd"; }
 
-install -d "$SHARE/driver/src" "$PREFIX/bin" "$PREFIX/share/applications" \
+install -d "$SHARE/driver" "$PREFIX/bin" "$PREFIX/share/applications" \
            "$PREFIX/share/icons/hicolor/scalable/apps"
 install -m755 app/parmakizi.py "$SHARE/parmakizi.py"
 install -m644 data/parmakizi.svg "$SHARE/parmakizi.svg"
 install -m755 driver/install-driver.sh "$SHARE/driver/install-driver.sh"
-install -m644 driver/src/* "$SHARE/driver/src/"
 ln -sf "$SHARE/parmakizi.py" "$PREFIX/bin/parmakizi"
 # ~/.local/bin masaüstü oturumunun PATH'inde olmayabilir: tam yol yaz
 sed "s|^Exec=parmakizi|Exec=$PREFIX/bin/parmakizi|" data/parmakizi.desktop > "$PREFIX/share/applications/parmakizi.desktop"

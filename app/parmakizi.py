@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
 
 APP_NAME = "Parmak İzi"
 APP_ID = "parmakizi"
-VERSION = "1.2.1"
+VERSION = "2.0.0"
 
 FPRINT = "net.reactivated.Fprint"
 MANAGER_PATH = "/net/reactivated/Fprint/Manager"
@@ -721,7 +721,10 @@ class MainWindow(QMainWindow):
         if checked and QMessageBox.question(
                 self, APP_NAME,
                 "Oturum açma, kilit ekranı ve sudo'da parmak izi istenecek; "
-                "şifre yedek olarak çalışmaya devam edecek.\n\nAçılsın mı?"
+                "şifre yedek olarak çalışmaya devam edecek.\n\n"
+                "Önce Tanıma testini KAYITLI OLMAYAN her parmağınla ayrı ayrı "
+                "yaptın mı? Hiçbiri tanınmamalı. Tanınan olduysa açma: başka "
+                "biri de girebilir.\n\nAçılsın mı?"
         ) != QMessageBox.Yes:
             self.pam_cb.setChecked(False)
             return
@@ -750,7 +753,8 @@ class MainWindow(QMainWindow):
         QMessageBox.information(
             self, APP_NAME,
             "Sürücü kurulumu bir terminal penceresinde başladı (sudo şifren "
-            "istenecek). Bitince burada “Yenile”ye bas.")
+            "istenecek). Eski parmak izi kayıtları silinir. Bitince burada "
+            "“Yenile”ye bas ve parmağını yeniden kaydet.")
 
 
 def main():
