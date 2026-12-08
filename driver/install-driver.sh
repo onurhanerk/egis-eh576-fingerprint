@@ -114,7 +114,7 @@ ninja -C "$LF/build"
 bold "Kuruluyor (sudo)"
 sudo meson install -C "$LF/build"
 sudo ldconfig
-RESOLVED=$(ldconfig -p | grep -m1 'libfprint-2.so.2 ' | awk '{print $NF}')
+RESOLVED=$(ldconfig -p | awk '/libfprint-2\.so\.2 / && !f {print $NF; f=1}')
 case "$RESOLVED" in
   "$PREFIX"/*) green "libfprint-2.so.2 -> $RESOLVED" ;;
   *) die "dağıtımın kütüphanesi hâlâ önde: $RESOLVED" ;;

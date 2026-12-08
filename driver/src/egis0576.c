@@ -71,7 +71,37 @@ static const guint8 img_req[]  = { 0x45, 0x47, 0x49, 0x53, 0x64, 0x0f, 0x96 };
  * score like impostors, so enrolment must sample the whole fingertip rather
  * than the same spot repeatedly.
  */
-#define EGIS0576_MATCH_THRESHOLD em_match_threshold
+/* Local change (egis-eh576-fingerprint): the threshold can be RAISED per
+ * machine through /etc/egis0576.conf ("threshold=0.65"), read on every
+ * identify so no rebuild or restart is needed. Values below the matcher's
+ * own operating point are ignored, so the file can only make matching
+ * stricter. The match threshold measured on one unit does not transfer to
+ * every sensor: on a Yoga 6 13ALC7 other fingers of the same person passed. */
+#define EGIS0576_CONF_FILE "/etc/egis0576.conf"
+
+static double
+egis0576_threshold (void)
+{
+  g_autofree char *buf = NULL;
+  double t = em_match_threshold;
+
+  if (g_file_get_contents (EGIS0576_CONF_FILE, &buf, NULL, NULL))
+    {
+      g_auto(GStrv) lines = g_strsplit (buf, "\n", -1);
+      for (guint i = 0; lines[i]; i++)
+        {
+          const char *l = g_strstrip (lines[i]);
+          if (g_str_has_prefix (l, "threshold="))
+            {
+              double v = g_ascii_strtod (l + sizeof ("threshold=") - 1, NULL);
+              if (v > em_match_threshold && v < 1.0)
+                t = v;
+            }
+        }
+    }
+  return t;
+}
+#define EGIS0576_MATCH_THRESHOLD egis0576_threshold ()
 
 /* The sensor sometimes serves a stale frame -- a ghost of an earlier press,
  * carrying fresh noise, so it cannot be caught by comparing bytes. Seen in
@@ -680,9 +710,12 @@ identify_ssm_run (FpiSsm *ssm, FpDevice *dev)
               }
           }
 
-        fp_dbg ("identify best score %.3f (threshold %.2f)",
-                best_score, EGIS0576_MATCH_THRESHOLD);
-        if (best_print && best_score >= EGIS0576_MATCH_THRESHOLD)
+        double threshold = EGIS0576_MATCH_THRESHOLD;
+        /* scores only, never image data: used to calibrate the threshold */
+        g_message ("egis0576: identify best score %.3f, threshold %.3f -> %s",
+                   best_score, threshold,
+                   best_print && best_score >= threshold ? "match" : "no match");
+        if (best_print && best_score >= threshold)
           fpi_device_identify_report (dev, best_print, NULL, NULL);
         else
           fpi_device_identify_report (dev, NULL, NULL, NULL);

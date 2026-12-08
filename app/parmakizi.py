@@ -115,6 +115,10 @@ class FprintError(Exception):
         if n.endswith("AlreadyInUse"):
             return ("Okuyucu şu anda başka bir uygulama tarafından kullanılıyor "
                     "(örneğin kilit ekranı veya açık bir terminal komutu).")
+        if "already open" in str(self):
+            return ("Okuyucu servisi (fprintd) takılı kalmış: okuyucuyu açık "
+                    "sanıyor. Terminalde şunu çalıştır, sonra Yenile'ye bas:\n"
+                    "sudo systemctl restart fprintd")
         if n.endswith("PermissionDenied"):
             return "Bu işlem için yetki verilmedi."
         if n.endswith("NoEnrolledPrints"):
